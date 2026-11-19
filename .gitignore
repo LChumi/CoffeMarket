@@ -43,3 +43,5 @@ Thumbs.db
 
 .agents/
 .claude/
+
+graphify-out/
