@@ -1,8 +1,21 @@
+
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{html,ts}'],
   theme: {
     extend: {
+      colors: {
+        brand: {
+          DEFAULT: '#B3977E',
+          600: '#8B6E56',
+          700: '#6F5642',
+        },
+        ink: '#2D1F14',
+        paper: '#FAF8F5',
+        cream: '#F5EDE6',
+        roast: '#1A1512',
+        night: '#0F0D0C',
+      },
       fontFamily: {
         body: ['BricolageGrotesque', 'sans-serif'],
         heading: ['GillSans', 'sans-serif'],
@@ -45,8 +58,14 @@ module.exports = {
           '100%': { transform: 'translateX(0)', opacity: '1' },
         },
         'pulse-slow': {
-          '0%, 100%': { opacity: '1', boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.7)' },
-          '50%': { opacity: '1', boxShadow: '0 0 0 15px rgba(37, 211, 102, 0)' },
+          '0%, 100%': {
+            opacity: '1',
+            boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.7)',
+          },
+          '50%': {
+            opacity: '1',
+            boxShadow: '0 0 0 15px rgba(37, 211, 102, 0)',
+          },
         },
       },
       animation: {
@@ -70,7 +89,6 @@ module.exports = {
       },
     },
   },
-
   plugins: [
     function ({ addUtilities }) {
       addUtilities({

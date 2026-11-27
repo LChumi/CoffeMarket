@@ -54,3 +54,17 @@ h1 {
 footer {
   font-family: 'TimesNewRomma', serif;
 }
+
+/* styles.css (Tailwind v4; en v3 va en theme.extend.colors) */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-xl bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white
+    transition-colors hover:bg-brand-700 active:scale-95
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-xl border border-brand-600 px-5 py-2.5 text-sm font-semibold
+    text-brand-600 transition-colors hover:bg-brand/10
+    focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+}
