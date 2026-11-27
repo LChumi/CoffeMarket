@@ -1,1 +1,29 @@
-<p>product-card works!</p>
+@let p = producto();
+<article class="group flex h-full flex-col overflow-hidden rounded-2xl border border-brand/15 bg-white
+                transition-shadow hover:shadow-md dark:bg-roast"
+         [class.opacity-80]="!p.disponible">
+  <a [routerLink]="['/producto', p.id]" [attr.aria-label]="'Ver ' + p.descripcion"
+     class="relative block aspect-[4/3] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-600">
+    <img [src]="getUrlImage(p.sku)" [alt]="p.descripcion" decoding="async"
+         [attr.loading]="prioridad() ? 'eager' : 'lazy'"
+         [attr.fetchpriority]="prioridad() ? 'high' : null"
+         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+         [class.grayscale]="!p.disponible"/>
+    @if (!p.disponible) {
+      <span class="absolute left-2.5 top-2.5 rounded-md bg-ink/85 px-2 py-1 text-xs font-medium text-white">Agotado</span>
+    }
+  </a>
+
+  <div class="flex flex-1 flex-col gap-3 p-3 sm:p-4">
+    <h3 class="line-clamp-3 flex-1 text-sm font-medium leading-snug text-gray-800 dark:text-cream">{{ p.descripcion }}</h3>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <p class="text-lg font-bold tabular-nums text-ink dark:text-cream">{{ p.precio | currency:'USD':'symbol':'1.2-2' }}</p>
+      @if (p.disponible) {
+        <button type="button" (click)="agregar()" [attr.aria-label]="'Agregar al carrito: ' + p.descripcion"
+                class="btn-primary !px-3 !py-2 !text-xs !rounded-lg">Agregar</button>
+      } @else {
+        <span class="text-xs font-medium text-gray-500">Sin stock</span>
+      }
+    </div>
+  </div>
+</article>

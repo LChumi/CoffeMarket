@@ -31,7 +31,7 @@ export class ProductoService {
     return this.http.get<Producto[]>(`${this.baseUrl}/get/all`);
   }
 
-  getAllByCategory(category: string): Observable<Producto[]> {
+  getAllByCategory(category: any): Observable<Producto[]> {
     return this.http.get<Producto[]>(`${this.baseUrl}/get/category/${category}`);
   }
 

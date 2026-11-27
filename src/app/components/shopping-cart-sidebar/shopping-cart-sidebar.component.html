@@ -1,117 +1,72 @@
-@if (visible) {
-  <!-- Sidebar lateral -->
-  <div
-    class="fixed inset-0 z-overlay flex justify-end"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="sidebarTitle">
-    <!-- Fondo oscuro -->
-  <div class="fixed inset-0 z-overlay bg-black/50 bg-opacity-50 dark:bg-black dark:bg-opacity-50" (click)="closeSidebar()"></div>
+@if (abierto()) {
+  <div class="fixed inset-0 z-overlay flex justify-end"
+       [class.pointer-events-none]="!abierto()" [attr.aria-hidden]="!abierto()">
+    <div class="absolute inset-0 bg-black/50 transition-opacity duration-300"
+         [class.opacity-0]="!abierto()" (click)="cerrar()"></div>
+    <aside class="relative z-modal flex h-full w-96 max-w-full flex-col bg-white shadow-lg transition-transform duration-300 dark:bg-gray-900"
+           [class.translate-x-full]="!abierto()" [attr.inert]="abierto() ? null : ''">
+      <header class="flex items-center justify-between border-b p-4 dark:border-gray-700">
+        <h2 id="sidebarTitle" class="text-xl font-semibold text-gray-900 dark:text-white">Tu carrito</h2>
+        <button type="button" (click)="cerrar()" aria-label="Cerrar carrito"
+                class="text-gray-500 hover:text-gray-700 dark:hover:text-white">✕</button>
+      </header>
 
-  <!-- Panel lateral -->
-    <div
-      class="relative z-modal w-96 h-full overflow-y-auto bg-white dark:bg-gray-900 dark:border-gray-600 border-l border-gray-200 shadow-lg transform transition-transform duration-300 ease-in-out"
-      [ngClass]="{ 'translate-x-0': visible, 'translate-x-full': !visible }">
-      <!-- Sidebar header -->
-      <div class="p-4 flex justify-between items-center border-b dark:border-gray-700">
-        <h3 id="sidebarTitle" class="text-xl font-semibold text-gray-900 dark:text-white">
-          Tu carrito
-        </h3>
-        <button
-          (click)="closeSidebar()"
-          class="text-gray-500 hover:text-gray-700 dark:hover:text-white"
-          aria-label="Cerrar carrito">✕</button>
-      </div>
+      <div class="flex-1 space-y-4 overflow-y-auto p-4">
+        @for (item of items(); track item.productoId) {
+          <div class="flex items-center gap-4">
+            <img [src]="getUrlImage(item.productoId)" [alt]="item.descripcion"
+                 loading="lazy" decoding="async"
+                 class="h-12 w-12 rounded border border-gray-200 object-cover dark:border-gray-700"/>
 
-      <!-- Sidebar body -->
-      <div class="p-4 md:p-5 space-y-4">
-        <ng-container>
-          @defer {
-            @if (cartItems.length == 0){
-              <div class="flex flex-col mx-auto">
-                <div class="relative w-12 h-12 mx-auto">
-                  <!-- Carrito -->
-                  <svg class="absolute inset-0 w-full h-full text-gray-400" fill="none" stroke="currentColor"
-                       stroke-width="2"
-                       viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17 m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-                  </svg>
-                  <!-- X encima -->
-                  <svg class="absolute top-0 right-0 w-6 h-6 text-gray-500 hover:text-gray-700 dark:hover:text-white" fill="none" stroke="currentColor"
-                       stroke-width="2"
-                       viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                  </svg>
-                </div>
-                <div class="flex flex-col items-center gap-1 max-w-96 mx-auto text-center">
-                  <h2 class="text-gray-950 dark:text-white font-bold text-sm">Tu carrito esta vacio</h2>
-                  <p class="text-gray-500 text-sm">
-                    Encontrarás muchos productos interesantes en nuestra "Tienda".
-                  </p>
+            <div class="min-w-0 flex-1">
+              <span class="block truncate text-sm text-gray-800 dark:text-gray-200">{{ item.descripcion }}</span>
 
+              <div class="mt-1.5 flex items-center justify-between gap-2">
+                <!-- Cantidad -->
+                <div class="inline-flex items-center rounded-lg border border-gray-200 dark:border-gray-700">
+                  <button type="button" (click)="restar(item.productoId)"
+                          [disabled]="item.cantidad <= 1"
+                          [attr.aria-label]="'Quitar una unidad de ' + item.descripcion"
+                          class="flex h-7 w-7 items-center justify-center rounded-l-lg text-gray-600 transition-colors
+                         hover:bg-brand/10 disabled:cursor-not-allowed disabled:opacity-40
+                         dark:text-gray-300">−</button>
+                  <span class="min-w-8 text-center text-sm font-medium tabular-nums text-gray-900 dark:text-white"
+                        aria-live="polite">{{ item.cantidad }}</span>
+                  <button type="button" (click)="sumar(item.productoId)"
+                          [attr.aria-label]="'Agregar una unidad de ' + item.descripcion"
+                          class="flex h-7 w-7 items-center justify-center rounded-r-lg text-gray-600 transition-colors
+                         hover:bg-brand/10 dark:text-gray-300">+</button>
                 </div>
-              </div>
-            } @else {
-              @for (item of cartItems; track $index) {
-                <div class="flex justify-between items-center gap-4">
-                  <img
-                    [src]="getUrlImage(item.productoId)"
-                    loading="lazy"
-                    decoding="async"
-                    alt="{{ item.descripcion }}"
-                    class="w-12 h-12 object-cover rounded border border-gray-200 dark:border-gray-700"
-                  />
-                  <div class="flex-1">
-                    <span class="block text-sm text-gray-800 dark:text-gray-200">{{ item.descripcion }}</span>
-                    <div class="flex items-center justify-between mt-1">
-                    <span class="text-sm font-medium text-gray-900 dark:text-white">
-                      {{ item.pvp | currency:'USD' }} × {{ item.cantidad }}
-                    </span>
-                      <button
-                        (click)="eliminarDelCarrito(item.productoId)"
-                        class="text-gray-500 hover:text-gray-700 dark:hover:text-white"
-                        aria-label="Eliminar producto"
-                      > ✕ </button>
-                    </div>
-                  </div>
+
+                <!-- Subtotal + eliminar -->
+                <div class="flex items-center gap-2">
+          <span class="text-sm font-medium tabular-nums text-gray-900 dark:text-white">
+            {{ item.pvp * item.cantidad | currency:'USD' }}
+          </span>
+                  <button type="button" (click)="eliminar(item.productoId)"
+                          aria-label="Eliminar producto"
+                          class="text-gray-500 hover:text-gray-700 dark:hover:text-white">✕</button>
                 </div>
-              }
-              <!-- Total y acción -->
-              <div class="pt-4 border-t dark:border-gray-700">
-                <div class="flex justify-between text-lg font-semibold text-gray-900 dark:text-white">
-                  <span>Total</span>
-                  <span>{{ calcularTotal() | currency:'USD' }}</span>
-                </div>
-                <button
-                  (click)="goToCart()"
-                  class="mt-4 w-full text-white py-2 px-4 rounded transition"
-                  style="background-color: #B3977E; color: white; font-weight: bold; padding: 0.5rem 1rem; border: 1px solid #B3977E; border-radius: 0.25rem;"
-                >
-                  Ver carrito
-                </button>
-                <button (click)="goToCheckOut()"
-                  class="mt-4 w-full text-white py-2 px-4 rounded transition"
-                  style="background-color: #B3977E; color: white; font-weight: bold; padding: 0.5rem 1rem; border: 1px solid #B3977E; border-radius: 0.25rem;"
-                >
-                  Proceder al pago
-                </button>
-              </div>
-            }
-          } @placeholder (minimum 200ms){
-            <div class="text-center">
-              <div role="status">
-                <svg aria-hidden="true" class="inline w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
-                  <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
-                </svg>
-                <span class="sr-only">Loading...</span>
               </div>
             </div>
-          }
-        </ng-container>
+          </div>
+        } @empty {
+          <div class="py-10 text-center">
+            <h3 class="text-sm font-bold text-gray-950 dark:text-white">Tu carrito está vacío</h3>
+            <p class="mt-1 text-sm text-gray-500">Encontrarás muchos productos interesantes en nuestra tienda.</p>
+          </div>
+        }
       </div>
 
-    </div>
+      @if (items().length) {
+        <footer class="space-y-3 border-t p-4 dark:border-gray-700">
+          <div class="flex justify-between text-lg font-semibold text-gray-900 dark:text-white">
+            <span>Total</span><span>{{ total() | currency:'USD' }}</span>
+          </div>
+          <a routerLink="/cart" (click)="cerrar()" class="btn-secondary w-full justify-center">Ver carrito</a>
+          <a routerLink="/checkout" (click)="cerrar()" class="btn-primary w-full justify-center">Proceder al pago</a>
+        </footer>
+      }
+    </aside>
   </div>
 }
