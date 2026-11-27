@@ -45,3 +45,5 @@ Thumbs.db
 .claude/
 
 graphify-out/
+
+*.ps1
