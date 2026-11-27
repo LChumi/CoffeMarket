@@ -1,4 +1,14 @@
-import {Component, inject, OnInit, ChangeDetectionStrategy, signal, computed, DestroyRef} from '@angular/core';
+import {
+  Component,
+  inject,
+  OnInit,
+  ChangeDetectionStrategy,
+  signal,
+  computed,
+  DestroyRef,
+  input,
+  linkedSignal
+} from '@angular/core';
 import {ActivatedRoute, Router, RouterLink} from "@angular/router";
 import {environment} from "@environments/environment";
 import {MetaService} from "@services/seo/meta.service";
@@ -8,43 +18,39 @@ import {ShoppingCartSidebarComponent} from "@components/shopping-cart-sidebar/sh
 import {SchemaService} from "@services/seo/schema.service";
 import {Producto} from "@models/producto";
 import {getUrlImage} from "@utils/image-util";
-import {CurrencyPipe, NgOptimizedImage} from "@angular/common";
+import {CurrencyPipe} from "@angular/common";
 import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
+import {ProductCardComponent} from "@components/product-card/product-card.component";
 
 @Component({
   selector: 'app-products',
   standalone: true,
   imports: [
     FormsModule,
-    ShoppingCartSidebarComponent,
     RouterLink,
-    NgOptimizedImage,
-    CurrencyPipe
+    ProductCardComponent
   ],
   templateUrl: './products.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
 })
 export default class ProductsComponent implements OnInit {
 
-  private route = inject(ActivatedRoute);
-  private router = inject(Router);
-  private seoService = inject(MetaService);
-  private schemaService = inject(SchemaService);
-  private carritoService = inject(CarritoService);
-  private destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  private readonly seoService = inject(MetaService);
+  private readonly schemaService = inject(SchemaService);
+  private readonly domain = environment.domain;
 
-  private domain = environment.domain;
+  readonly productos = input<Producto[]>([]);
+  readonly categoryId = input<string>();
+  readonly q = input<string>();
 
-  showCart = false;
+  searchTerm = linkedSignal(() => this.q()?.trim().toLowerCase() ?? '');
+  readonly soloDisponibles = signal(false);
 
-  // Estado
-  productos = signal<Producto[]>([]);
-  searchTerm = signal('');
-  soloDisponibles = signal(false);
-  titulo = signal('');
+  readonly titulo = computed(() => this.categoryId()
+    ? 'Explora nuestros productos de café: variedad, estilo y funcionalidad'
+    : 'Productos para amantes del café: encuentra todo lo que necesitas');
 
-  // Filtrado + orden: con stock primero, agotados al final.
-  // Array.prototype.sort es estable, así que dentro de cada grupo se respeta el orden original.
   productosFiltrados = computed(() => {
     const filtro = this.searchTerm().trim().toLowerCase();
     const soloStock = this.soloDisponibles();
@@ -58,6 +64,12 @@ export default class ProductsComponent implements OnInit {
       )
       .sort((a, b) => Number(b.disponible) - Number(a.disponible));
   });
+
+  protected readonly categorias = [
+    {id: 5, nombre: 'Accesorios de filtrado', imagen: '/images/categories/accesorios-de-filtrado.webp'},
+    {id: 1, nombre: 'Jarras y cremeras', imagen: '/images/categories/jarras-y-cremeras.webp'},
+  ] as const; // ← verifica que cada id corresponda a su nombre
+
 
   ngOnInit(): void {
     const currentUrl = `${this.domain}${this.router.url}`;
@@ -82,24 +94,6 @@ export default class ProductsComponent implements OnInit {
       description
     );
     this.schemaService.injectSchema(schema, 'CollectionPage');
-
-    // Se vuelve a ejecutar cada vez que cambia la categoría (el resolver emite de nuevo),
-    // por eso ya no hace falta window.location.reload().
-    this.route.data
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(({ productos }) => {
-        this.productos.set(productos);
-
-        const categoryId = this.route.snapshot.paramMap.get('categoryId');
-        const q = this.route.snapshot.queryParamMap.get('q')?.trim().toLowerCase();
-        this.searchTerm.set(q ?? '');
-
-        this.titulo.set(
-          categoryId
-            ? 'Explora nuestros productos de café: variedad, estilo y funcionalidad'
-            : 'Productos para amantes del café: encuentra todo lo que necesitas'
-        );
-      });
   }
 
   limpiarBusqueda() {
@@ -111,15 +105,6 @@ export default class ProductsComponent implements OnInit {
     this.soloDisponibles.set(false);
   }
 
-  goToProducts(productoId: number | string) {
-    this.router.navigate(['/producto', productoId]).then(() => this.scrollArriba());
-  }
-
-  agregarAlCarrito(producto: Producto) {
-    this.carritoService.agregarProducto(producto);
-    this.showCart = true;
-  }
-
   goToCafeteras() {
     this.irACategoria(1);
   }
@@ -129,7 +114,7 @@ export default class ProductsComponent implements OnInit {
   }
 
   private irACategoria(id: number) {
-    this.router.navigate(['/productos', id]).then(() => this.scrollArriba());
+    this.router.navigate(['/products', id]).then(() => this.scrollArriba());
   }
 
   private scrollArriba() {

@@ -4,6 +4,7 @@ import {RouterOutlet} from "@angular/router";
 import {FooterComponent} from "@shared/footer/footer.component";
 import {WhatsappButtonComponent} from "@components/whatsapp-button/whatsapp-button.component";
 import {ConsentModalComponent} from "@components/consent-modal/consent-modal.component";
+import {ShoppingCartSidebarComponent} from "@components/shopping-cart-sidebar/shopping-cart-sidebar.component";
 
 @Component({
   selector: 'app-storefront-layout',
@@ -12,7 +13,8 @@ import {ConsentModalComponent} from "@components/consent-modal/consent-modal.com
     RouterOutlet,
     FooterComponent,
     WhatsappButtonComponent,
-    ConsentModalComponent
+    ConsentModalComponent,
+    ShoppingCartSidebarComponent
   ],
   template: `
     <div class="min-h-dvh flex flex-col bg-[#FAF8F5] dark:bg-[#0F0D0C]">
@@ -21,6 +23,7 @@ import {ConsentModalComponent} from "@components/consent-modal/consent-modal.com
       </header>
       <main id="contenido" class="flex-1">
         <router-outlet />
+        <app-shopping-cart-sidebar />
       </main>
       <app-footer />
       <app-whatsapp-button />

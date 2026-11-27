@@ -1,70 +1,37 @@
-import {Component, EventEmitter, inject, Input, OnInit, Output, ChangeDetectionStrategy} from '@angular/core';
-import {CurrencyPipe, NgClass} from "@angular/common";
+import {Component, inject, model, ChangeDetectionStrategy, effect, DOCUMENT} from '@angular/core';
+import {CurrencyPipe} from "@angular/common";
+import {toSignal} from "@angular/core/rxjs-interop";
+import {map} from "rxjs";
 import {ItemCarrito} from "@models/dto/item-carrito";
 import {CarritoService} from "@services/carrito.service";
-import {Router} from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 import {getUrlImage} from "@utils/image-util";
 
 @Component({
   selector: 'app-shopping-cart-sidebar',
   imports: [
-    NgClass,
     CurrencyPipe,
+    RouterLink,
   ],
   templateUrl: './shopping-cart-sidebar.component.html',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: ``
 })
-export class ShoppingCartSidebarComponent implements OnInit {
-
-  private _visible = false;
-  private carritoService = inject(CarritoService);
-  private router = inject(Router);
-
-  cartItems: ItemCarrito[] = [];
-
-  @Output() visibleChange = new EventEmitter<boolean>();
-
-  @Input() set visible(val: boolean) {
-    this._visible = val;
-  }
-
-  get visible(): boolean{
-    return this._visible;
-  }
-
-  ngOnInit(): void {
-    this.carritoService.carrito$.subscribe(carrito => {
-      this.cartItems = carrito.items;
-    })
-  }
-
-  closeSidebar() {
-    this._visible = false;
-    this.visibleChange.emit(false);
-  }
-
-  calcularTotal(): number {
-    return (this.cartItems ?? []).reduce((total, item) => {
-      const precio = item?.pvp ?? 0;
-      const cantidad = item?.cantidad ?? 0;
-      return total + precio * cantidad;
-    }, 0);
-  }
-
-  eliminarDelCarrito(id: string) {
-    this.carritoService.eliminarProducto(id)
-  }
-
-  goToCart() {
-    this.router.navigate(['/cart']).then(() => {
-    })
-  }
-
-  goToCheckOut() {
-    this.router.navigate(['/checkout']).then(() => {})
-  }
-
+export class ShoppingCartSidebarComponent {
+  private readonly carrito = inject(CarritoService);
+  protected readonly abierto = this.carrito.abierto;
+  protected readonly items = this.carrito.items;
+  protected readonly total = this.carrito.total;
   protected readonly getUrlImage = getUrlImage;
+
+  constructor() {
+    const doc = inject(DOCUMENT);
+    effect(() => { doc.body.style.overflow = this.abierto() ? 'hidden' : ''; });
+  }
+
+  cerrar() { this.carrito.cerrar(); }
+  eliminar(id: string) { this.carrito.eliminarProducto(id); }
+  sumar(id: string) { this.carrito.agregarCantidad(id); }
+  restar(id: string) { this.carrito.retirarCantidad(id); }
 }

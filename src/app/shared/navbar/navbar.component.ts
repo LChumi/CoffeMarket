@@ -1,9 +1,7 @@
 import {Component, inject, ChangeDetectionStrategy, computed} from '@angular/core';
 import {Router, RouterLink, RouterLinkActive} from "@angular/router";
 import {NgClass, NgOptimizedImage} from "@angular/common";
-import {ShoppingCartSidebarComponent} from "@components/shopping-cart-sidebar/shopping-cart-sidebar.component";
 import {CarritoService} from "@services/carrito.service";
-import {toSignal} from "@angular/core/rxjs-interop";
 
 @Component({
   selector: 'app-navbar',
@@ -12,25 +10,17 @@ import {toSignal} from "@angular/core/rxjs-interop";
     RouterLink,
     RouterLinkActive,
     NgClass,
-    NgOptimizedImage,
-    ShoppingCartSidebarComponent
+    NgOptimizedImage
   ],
   templateUrl: './navbar.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styles: [``]
 })
 export class NavbarComponent {
+  private readonly carrito = inject(CarritoService);
+  protected readonly cantidadItems = this.carrito.cantidadTotal; // unidades, no líneas
+  protected readonly router = inject(Router);
+  protected mobileMenu = false;
 
-  private carritoService = inject(CarritoService);
-  private readonly carrito = toSignal(inject(CarritoService).carrito$);
-  protected readonly cantidadItems = computed(() => this.carrito()?.items.length ?? 0);
-  router = inject(Router)
-  mobileMenu = false;
-  visibleSidebar = false;
-
-
-  openSidebar() {
-    this.visibleSidebar = true;
-  }
-
+  openSidebar() { this.carrito.abrir(); }
 }
