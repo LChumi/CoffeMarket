@@ -1,25 +1,11 @@
 User-agent: *
 Allow: /
-Allow: /about
-Allow: /products
-Disallow: /productos/
-Allow: /producto/
-Allow: /cart
-Allow: /checkout
-Disallow: /checkout/order/
-Allow: /privacy-policy
-Allow: /admin/login
-Disallow: /admin/dashboard
-Disallow: /admin/orders
-Disallow: /admin/clients
-Disallow: /admin/users
-Disallow: /admin/products
 
-Sitemap: https://www.bunnashop.com/sitemap.xml
+# Búsquedas de ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
 
-User-agent: EtaoSpider
-Disallow: /
-
+# Rastreo para entrenamiento y recopilación
 User-agent: GPTBot
 Disallow: /
 
@@ -29,5 +15,11 @@ Disallow: /
 User-agent: PerplexityBot
 Disallow: /
 
-User-agent: GoogleAgent-Mariner
+User-agent: EtaoSpider
 Disallow: /
+
+# Uso de contenido en servicios de IA de Google
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://www.bunnashop.com/sitemap.xml
