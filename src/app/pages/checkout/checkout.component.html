@@ -1,320 +1,405 @@
-<section class="mx-auto max-w-screen-xl px-4 py-8 2xl:px-0">
+<section
+  class="min-h-screen bg-stone-50 text-stone-900 transition-colors duration-300 dark:bg-stone-950 dark:text-stone-100">
+  <div class="mx-auto max-w-screen-xl px-4 py-10 sm:px-6 lg:py-14 2xl:px-0">
     <h1 class="sr-only">Página de Checkout | Bunna Shop</h1>
 
     @if (cartItems.length != 0) {
-      @if (loading){
-        <div class="flex items-center justify-center">
+      @if (loading) {
+        <div class="flex flex-col items-center justify-center gap-4 py-20">
           <img
             [src]="'images/loading/loading.gif'"
             decoding="async"
-            alt="Cargando..." class="w-60 h-60 rounded-full object-cover object-center"/>
+            alt="Cargando..."
+            class="h-48 w-48 rounded-full object-cover object-center"/>
+          <p class="text-sm text-stone-500 dark:text-stone-400">Estamos creando tu pedido…</p>
         </div>
       } @else {
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <!-- Datos de facturación -->
-          <div class="space-y-6">
-            <h3
-              class="text-lg font-bold text-center text-[#103320] dark:text-[#c6b89b] uppercase transition-colors duration-300">
-              Detalles de Facturación
-            </h3>
+        <header class="mb-8">
+          <h2 class="text-2xl font-bold tracking-tight text-[#103320] dark:text-[#c6b89b] sm:text-3xl">
+            Finalizar compra
+          </h2>
+          <p class="mt-1 text-sm text-stone-500 dark:text-stone-400">
+            Completa tus datos para confirmar el pedido.
+          </p>
+        </header>
 
-            <form [formGroup]="invoiceForm" (ngSubmit)="finalizarCompra()" class="space-y-4">
-              <div class="grid gap-6 mb-6 md:grid-cols-2">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
+
+          <!-- ========== Datos de facturación ========== -->
+          <div class="lg:col-span-7">
+            <div
+              class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-8">
+              <h3 class="mb-6 text-lg font-semibold text-stone-900 dark:text-stone-100">
+                Detalles de facturación
+              </h3>
+
+              <form [formGroup]="invoiceForm" (ngSubmit)="finalizarCompra()" class="grid gap-5 md:grid-cols-2">
+
+                <!-- Tipo persona -->
                 <div>
-                  <label for="tipo_persona" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tipo
-                    Persona</label>
+                  <label for="tipo_persona"
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Tipo de persona
+                  </label>
                   <select
                     name="tipo_persona"
                     id="tipo_persona"
                     aria-label="tipo_persona"
                     formControlName="tipo_persona"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white "
-                  >
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100">
+                    <option value="" disabled>Selecciona…</option>
                     <option value="Natural">Persona Natural</option>
                     <option value="Empresa">Empresa</option>
                   </select>
                 </div>
+
+                <!-- Tipo documento -->
                 <div>
-                  <label for="tipo_documento" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Tipo
-                    Documento</label>
+                  <label for="tipo_documento"
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Tipo de documento
+                  </label>
                   <select
                     name="tipo_documento"
                     id="tipo_documento"
                     aria-label="tipo_documento"
                     formControlName="tipo_documento"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white "
-                  >
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100">
+                    <option value="" disabled>Selecciona…</option>
                     <option value="ruc">RUC</option>
-                    <option value="cedula">Cedula</option>
+                    <option value="cedula">Cédula</option>
                     <option value="pasaporte">Pasaporte</option>
                   </select>
                 </div>
+
+                <!-- Identificación -->
                 <div class="md:col-span-2">
                   <label for="identificacion"
-                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Identificación</label>
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Identificación
+                  </label>
                   <input
                     type="text"
                     id="identificacion"
                     aria-label="identificacion"
                     formControlName="identificacion"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white transition-colors duration-200 placeholder:text-gray-400 dark:placeholder:text-gray-500"
-                    placeholder="Ingrese su número de identificación"
+                    placeholder="Ingresa tu número de identificación"
                     (blur)="getNames()"
                     (keydown.enter)="getNames()"
-                    required/>
+                    required
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition placeholder:text-stone-400 focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500 [&.ng-invalid.ng-touched]:border-red-500"/>
                   @if (invoiceForm.get('identificacion')?.invalid && invoiceForm.get('identificacion')?.touched) {
-                    <p role="alert" class="text-sm text-red-500 mt-1">
+                    <p role="alert" class="mt-1.5 text-sm text-red-600 dark:text-red-400">
                       @switch (invoiceForm.get('tipo_documento')?.value) {
-                        @case ('ruc') {
-                          El RUC debe tener 13 dígitos numéricos.
-                        }
-                        @case ('cedula') {
-                          La cédula debe tener 10 dígitos numéricos.
-                        }
-                        @case ('pasaporte') {
-                          El pasaporte debe contener letras o números.
-                        }
-                        @default {
-                          Este campo es obligatorio.
-                        }
+                        @case ('ruc') { El RUC debe tener 13 dígitos numéricos. }
+                        @case ('cedula') { La cédula debe tener 10 dígitos numéricos. }
+                        @case ('pasaporte') { El pasaporte debe contener letras o números. }
+                        @default { Este campo es obligatorio. }
                       }
                     </p>
                   }
-
                 </div>
+
+                <!-- Nombre -->
                 <div>
                   <label for="first_name"
-                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Nombre</label>
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Nombre
+                  </label>
                   <input
                     type="text"
                     id="first_name"
                     formControlName="nombre"
                     aria-label="nombre"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white"
-                    required/>
+                    autocomplete="given-name"
+                    required
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 [&.ng-invalid.ng-touched]:border-red-500"/>
                   @if (invoiceForm.get('nombre')?.invalid && invoiceForm.get('nombre')?.touched) {
-                    <p role="alert" class="text-sm text-red-500 mt-1">Este campo es obligatorio.</p>
+                    <p role="alert" class="mt-1.5 text-sm text-red-600 dark:text-red-400">Este campo es obligatorio.</p>
                   }
                 </div>
+
+                <!-- Apellido -->
                 <div>
                   <label for="last_name"
-                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Apellido</label>
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Apellido
+                  </label>
                   <input
                     type="text"
                     id="last_name"
-                    aria-label="appellido"
+                    aria-label="apellido"
                     formControlName="apellido"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white  "
-                    required/>
+                    autocomplete="family-name"
+                    required
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 [&.ng-invalid.ng-touched]:border-red-500"/>
                   @if (invoiceForm.get('apellido')?.invalid && invoiceForm.get('apellido')?.touched) {
-                    <p role="alert" class="text-sm text-red-500 mt-1">Este campo es obligatorio.</p>
+                    <p role="alert" class="mt-1.5 text-sm text-red-600 dark:text-red-400">Este campo es obligatorio.</p>
                   }
                 </div>
+
+                <!-- Dirección -->
                 <div class="md:col-span-2">
                   <label for="address"
-                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Dirección</label>
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Dirección
+                  </label>
                   <input
                     type="text"
                     id="address"
                     aria-label="direccion"
                     formControlName="direccion"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white  "
-                    placeholder="Ingrese su dirección"
-                    required/>
+                    autocomplete="street-address"
+                    placeholder="Calle principal, número y secundaria"
+                    required
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition placeholder:text-stone-400 focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500 [&.ng-invalid.ng-touched]:border-red-500"/>
                   @if (invoiceForm.get('direccion')?.invalid && invoiceForm.get('direccion')?.touched) {
-                    <p role="alert" class="text-sm text-red-500 mt-1">Este campo es obligatorio.</p>
+                    <p role="alert" class="mt-1.5 text-sm text-red-600 dark:text-red-400">Este campo es obligatorio.</p>
                   }
                 </div>
+
+                <!-- Provincia -->
                 <div>
                   <label for="provincia"
-                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Provincia</label>
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Provincia
+                  </label>
                   <select
                     name="provincia"
                     id="provincia"
                     aria-label="provincia"
                     formControlName="provincia"
                     (change)="onProvChange($event)"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white "
-                  >
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100">
+                    <option value="" disabled>Selecciona una provincia</option>
                     @for (prov of ubicaciones; track $index) {
                       <option [value]="prov.nombre">{{ prov.nombre }}</option>
                     }
                   </select>
                 </div>
+
+                <!-- Ciudad -->
                 @if (selectedCiudades.length === 0) {
-                  <p class="text-sm text-gray-500 dark:text-gray-400">Seleccione una provincia para ver ciudades
-                    disponibles.</p>
+                  <div class="flex items-end">
+                    <p class="rounded-xl bg-stone-100 px-3.5 py-2.5 text-sm text-stone-500 dark:bg-stone-800 dark:text-stone-400">
+                      Selecciona una provincia para ver las ciudades disponibles.
+                    </p>
+                  </div>
                 } @else {
                   <div>
                     <label for="ciudad"
-                           class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Ciudad</label>
+                           class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                      Ciudad
+                    </label>
                     <select
                       name="ciudad"
                       id="ciudad"
                       aria-label="ciudad"
                       formControlName="ciudad"
-                      class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white "
-                    >
+                      class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 [&.ng-invalid.ng-touched]:border-red-500">
+                      <option [ngValue]="null" disabled>Selecciona una ciudad</option>
                       @for (ciud of selectedCiudades; track $index) {
                         <option [value]="ciud">{{ ciud }}</option>
                       }
                     </select>
                   </div>
                 }
+
+                <!-- Correo -->
                 <div class="md:col-span-2">
-                  <label for="email" class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Correo</label>
+                  <label for="email"
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Correo electrónico
+                  </label>
                   <input
                     type="email"
                     id="email"
                     aria-label="email"
                     formControlName="email"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg  block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white  "
-                    required/>
+                    autocomplete="email"
+                    placeholder="tucorreo@ejemplo.com"
+                    required
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition placeholder:text-stone-400 focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500 [&.ng-invalid.ng-touched]:border-red-500"/>
                   @if (invoiceForm.get('email')?.invalid && invoiceForm.get('email')?.touched) {
-                    <p role="alert" class="text-sm text-red-500 mt-1">Este campo es obligatorio.</p>
+                    <p role="alert" class="mt-1.5 text-sm text-red-600 dark:text-red-400">Este campo es obligatorio.</p>
                   }
                 </div>
-                <div>
+
+                <!-- Teléfono -->
+                <div class="md:col-span-2">
                   <label for="telefono"
-                         class="block mb-2 text-sm font-medium text-gray-900 dark:text-white">Telefono</label>
+                         class="mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300">
+                    Teléfono
+                  </label>
                   <input
                     type="tel"
                     id="telefono"
                     aria-label="telefono"
                     formControlName="telefono"
+                    autocomplete="tel"
+                    inputmode="numeric"
+                    placeholder="0999999999"
                     (keypress)="soloNumeros($event)"
                     (input)="filtrarSoloNumeros($event)"
-                    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white  "
-                    required/>
+                    required
+                    class="block w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 shadow-sm transition placeholder:text-stone-400 focus:border-[#B3977E] focus:outline-none focus:ring-4 focus:ring-[#B3977E]/20 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-100 dark:placeholder:text-stone-500 [&.ng-invalid.ng-touched]:border-red-500"/>
                   @if (invoiceForm.get('telefono')?.invalid && invoiceForm.get('telefono')?.touched) {
-                    <p role="alert" class="text-sm text-red-500 mt-1">Este campo es obligatorio.</p>
+                    <p role="alert" class="mt-1.5 text-sm text-red-600 dark:text-red-400">Este campo es obligatorio.</p>
                   }
                 </div>
-                <div class="md:col-span-2 mb-6">
-                  <label for="remember" class="flex items-start gap-3 cursor-pointer">
+
+                <!-- Acepta promociones -->
+                <div class="md:col-span-2">
+                  <label for="remember"
+                         class="flex cursor-pointer items-start gap-3 rounded-xl border border-stone-200 bg-stone-50 p-4 transition hover:border-[#B3977E]/60 dark:border-stone-700 dark:bg-stone-800/50">
                     <input
                       id="remember"
                       type="checkbox"
                       aria-label="save_data"
                       formControlName="acepta"
-                      class="w-4 h-4 mt-1 border border-gray-300 rounded-sm bg-gray-50  dark:bg-gray-700 dark:border-gray-600  dark:ring-offset-gray-800 transition-colors duration-200"
-                    />
-                    <span class="text-sm font-medium text-gray-900 dark:text-gray-300">Si marca esta casilla, nos autoriza a guardar algunos de sus datos en una lista de contactos.
-                  Podría recibir correos electrónicos con información comercial o promocional sobre esta tienda.
-                  Datos personales recopilados: dirección de correo electrónico, nombre y apellidos.
-                </span>
+                      class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-stone-300 text-[#B3977E] focus:ring-[#B3977E] dark:border-stone-600 dark:bg-stone-700"/>
+                    <span class="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                      Autorizo guardar mi correo, nombre y apellidos en una lista de contactos y recibir
+                      información comercial o promocional de esta tienda.
+                    </span>
                   </label>
                 </div>
-
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
 
-          <!-- Resumen del pedido -->
-          <div class="space-y-6">
-            <h3
-              class="text-lg font-bold text-center text-[#103320] dark:text-[#c6b89b] uppercase transition-colors duration-300">
-              Tu pedido
-            </h3>
+          <!-- ========== Resumen del pedido ========== -->
+          <aside class="lg:col-span-5">
+            <div class="space-y-5 lg:sticky lg:top-24">
 
-            <div class="rounded-lg border border-gray-300 dark:border-gray-600 p-4 space-y-4 bg-white dark:bg-gray-800">
-              <div class="flex justify-between text-sm">
-                <span>Subtotal</span>
-                <span>{{ calcularSubtotal() | currency }}</span>
+              <div
+                class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-6">
+                <h3 class="mb-4 text-lg font-semibold text-stone-900 dark:text-stone-100">Tu pedido</h3>
+
+                <!-- Productos -->
+                <ul class="max-h-64 divide-y divide-stone-100 overflow-y-auto dark:divide-stone-800">
+                  @for (item of cartItems; track $index) {
+                    @if (item.productoId !== 'ENVIO') {
+                      <li class="flex items-start justify-between gap-3 py-3 text-sm">
+                        <div class="min-w-0">
+                          <p class="line-clamp-2 font-medium text-stone-800 dark:text-stone-100">{{ item.descripcion }}</p>
+                          <p class="mt-0.5 text-xs text-stone-500 dark:text-stone-400">Cantidad: {{ item.cantidad }}</p>
+                        </div>
+                        <span class="shrink-0 font-medium text-stone-800 dark:text-stone-100">
+                          {{ item.pvp * item.cantidad | currency }}
+                        </span>
+                      </li>
+                    }
+                  }
+                </ul>
+
+                <!-- Totales -->
+                <dl class="mt-4 space-y-3 border-t border-stone-200 pt-4 text-sm dark:border-stone-800">
+                  <div class="flex justify-between text-stone-600 dark:text-stone-300">
+                    <dt>Subtotal</dt>
+                    <dd class="font-medium text-stone-900 dark:text-stone-100">{{ calcularSubtotal() | currency }}</dd>
+                  </div>
+                  <div class="flex justify-between text-stone-600 dark:text-stone-300">
+                    <dt>Envío</dt>
+                    <dd class="font-medium text-stone-900 dark:text-stone-100">{{ envio | currency }}</dd>
+                  </div>
+                  <div
+                    class="flex items-baseline justify-between border-t border-dashed border-stone-200 pt-3 dark:border-stone-700">
+                    <dt class="text-base font-semibold text-stone-900 dark:text-stone-100">Total</dt>
+                    <dd class="text-2xl font-bold text-[#103320] dark:text-[#c6b89b]">{{ calcularTotal() | currency }}</dd>
+                  </div>
+                </dl>
               </div>
-              <div class="flex justify-between text-sm">
-                <span>Envío</span>
-                <span>{{ envio  | currency}}</span>
+
+              <!-- Metodo de pago -->
+              <div
+                class="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900 sm:p-6">
+                <h4 class="mb-3 text-sm font-semibold text-stone-900 dark:text-stone-100">Método de pago</h4>
+                <label
+                  class="flex cursor-pointer items-start gap-3 rounded-xl border-2 border-[#B3977E] bg-[#B3977E]/10 p-4">
+                  <input type="radio" name="pago" checked
+                         class="mt-1 h-4 w-4 border-stone-300 text-[#B3977E] focus:ring-[#B3977E]"/>
+                  <span>
+                    <span class="block text-sm font-medium text-stone-900 dark:text-stone-100">
+                      Transferencia bancaria directa
+                    </span>
+                    <span class="mt-1 block text-xs leading-relaxed text-stone-600 dark:text-stone-400">
+                      Usa el número de pedido como referencia. El pedido se procesará una vez recibido el pago.
+                    </span>
+                  </span>
+                </label>
               </div>
-              <div class="flex justify-between text-base font-bold">
-                <span>Total</span>
-                <span>{{ calcularTotal() | currency }}</span>
+
+              <!-- Políticas + botón -->
+              <div class="space-y-4">
+                <label for="politicas" class="flex cursor-pointer items-start gap-3">
+                  <input
+                    id="politicas"
+                    type="checkbox"
+                    aria-label="accept_policies"
+                    [(ngModel)]="aceptaPoliticas"
+                    class="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded border-stone-300 text-[#B3977E] focus:ring-[#B3977E] dark:border-stone-600 dark:bg-stone-700"/>
+                  <span class="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
+                    He leído y estoy de acuerdo con los
+                    <a routerLink="/privacy-policy"
+                       target="_blank"
+                       class="font-medium text-[#8a6d56] underline underline-offset-2 transition-colors hover:text-[#103320] dark:text-[#c6b89b] dark:hover:text-white">
+                      términos y condiciones
+                    </a>
+                    de la web *
+                  </span>
+                </label>
+
+                @if (message != '') {
+                  <p role="alert"
+                     class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-300">
+                    {{ message }}
+                  </p>
+                }
+
+                <button
+                  type="button"
+                  (click)="finalizarCompra()"
+                  class="w-full rounded-xl bg-[#103320] px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#103320]/20 transition hover:bg-[#0b2415] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B3977E]/40 active:scale-[0.99] dark:bg-[#B3977E] dark:text-[#103320] dark:shadow-none dark:hover:bg-[#c6b89b]">
+                  Realizar pedido
+                </button>
+
+                <p class="flex items-center justify-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                       aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                          d="M12 15v2m-6 4h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2Zm10-10V7a4 4 0 0 0-8 0v4h8Z"/>
+                  </svg>
+                  Tus datos están protegidos. Envíos a todo Ecuador.
+                </p>
               </div>
             </div>
-
-            <!-- Metodo de pago -->
-            <div class="space-y-4">
-              <h4 class="text-sm font-medium text-gray-600 dark:text-gray-300">Método de Pago</h4>
-              <label class="flex items-center gap-2">
-                <input type="radio" name="pago" checked/>
-                Transferencia bancaria directa
-              </label>
-              <p class="text-xs text-gray-500 dark:text-gray-400">
-                Usa el número de pedido como referencia. El pedido se procesará una vez recibido el pago.
-              </p>
-            </div>
-            <div class="md:col-span-2 mb-6">
-              <label for="politicas" class="flex items-start gap-3 cursor-pointer">
-                <input
-                  id="politicas"
-                  type="checkbox"
-                  aria-label="accept_policies"
-                  [(ngModel)]="aceptaPoliticas"
-                  class="w-4 h-4 mt-1 border border-gray-300 rounded-sm bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:ring-offset-gray-800 transition-colors duration-200"
-                />
-                <span class="text-sm font-medium text-gray-900 dark:text-gray-300">
-                He leído y estoy de acuerdo con los
-                <a
-                  routerLink="/privacy-policy"
-                  target="_blank"
-                  class="text-[#a3866f] hover:text-[#B3977E] transition-colors text-sm font-medium"
-                >
-                  términos y condiciones
-                </a>
-                de la web *
-              </span>
-              </label>
-              @if (message != '') {
-                <p role="alert" class="text-sm text-red-500 mt-1">{{ message }}</p>
-              }
-            </div>
-
-            <button
-              type="submit"
-              (click)="finalizarCompra()"
-              class="w-full bg-[#B3977E] hover:bg-[#a3866f] text-white font-semibold py-3 rounded-lg transition">
-              Realizar Pedido
-            </button>
-          </div>
+          </aside>
         </div>
       }
 
     } @else {
-      <div class="flex flex-col mx-auto">
-        <div class="relative w-12 h-12 mx-auto">
-          <!-- Carrito -->
-          <svg class="absolute inset-0 w-full h-full text-gray-400" fill="none" stroke="currentColor"
-               stroke-width="2"
-               viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <!-- ========== Carrito vacío ========== -->
+      <div class="mx-auto flex max-w-md flex-col items-center py-16 text-center">
+        <div
+          class="mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-stone-100 text-stone-400 dark:bg-stone-800 dark:text-stone-500">
+          <svg class="h-10 w-10" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"
+               aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
             <path stroke-linecap="round" stroke-linejoin="round"
-                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17 m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
-          </svg>
-          <!-- X encima -->
-          <svg class="absolute top-0 right-0 w-6 h-6 text-gray-500 hover:text-gray-700 dark:hover:text-white"
-               fill="none" stroke="currentColor"
-               stroke-width="2"
-               viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                  d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-8 2a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
           </svg>
         </div>
-        <div class="flex flex-col items-center gap-1 max-w-96 mx-auto text-center">
-          <h2 class="text-gray-950 dark:text-white font-bold text-2xl sm:text-3xl">Tu carrito esta vacio</h2>
-          <p class="text-gray-500 text-base sm:text-lg">
-            Encontrarás muchos productos interesantes en nuestra "Tienda".
-          </p>
-          <a
-            [routerLink]="['/products']" routerLinkActive="routerLinkActive"
-            class="inline-flex items-center gap-2 text-base font-medium text-primary-700 text-gray-500 underline hover:no-underline">
-            Volver a la tienda
-            <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
-                 width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-              <path fill-rule="evenodd"
-                    d="M5.535 7.677c.313-.98.687-2.023.926-2.677H17.46c.253.63.646 1.64.977 2.61.166.487.312.953.416 1.347.11.42.148.675.148.779 0 .18-.032.355-.09.515-.06.161-.144.3-.243.412-.1.111-.21.192-.324.245a.809.809 0 0 1-.686 0 1.004 1.004 0 0 1-.324-.245c-.1-.112-.183-.25-.242-.412a1.473 1.473 0 0 1-.091-.515 1 1 0 1 0-2 0 1.4 1.4 0 0 1-.333.927.896.896 0 0 1-.667.323.896.896 0 0 1-.667-.323A1.401 1.401 0 0 1 13 9.736a1 1 0 1 0-2 0 1.4 1.4 0 0 1-.333.927.896.896 0 0 1-.667.323.896.896 0 0 1-.667-.323A1.4 1.4 0 0 1 9 9.74v-.008a1 1 0 0 0-2 .003v.008a1.504 1.504 0 0 1-.18.712 1.22 1.22 0 0 1-.146.209l-.007.007a1.01 1.01 0 0 1-.325.248.82.82 0 0 1-.316.08.973.973 0 0 1-.563-.256 1.224 1.224 0 0 1-.102-.103A1.518 1.518 0 0 1 5 9.724v-.006a2.543 2.543 0 0 1 .029-.207c.024-.132.06-.296.11-.49.098-.385.237-.85.395-1.344ZM4 12.112a3.521 3.521 0 0 1-1-2.376c0-.349.098-.8.202-1.208.112-.441.264-.95.428-1.46.327-1.024.715-2.104.958-2.767A1.985 1.985 0 0 1 6.456 3h11.01c.803 0 1.539.481 1.844 1.243.258.641.67 1.697 1.019 2.72a22.3 22.3 0 0 1 .457 1.487c.114.433.214.903.214 1.286 0 .412-.072.821-.214 1.207A3.288 3.288 0 0 1 20 12.16V19a2 2 0 0 1-2 2h-6a1 1 0 0 1-1-1v-4H8v4a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2v-6.888ZM13 15a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2Z"
-                    clip-rule="evenodd"/>
-            </svg>
-          </a>
-        </div>
+        <h2 class="text-2xl font-bold text-stone-900 dark:text-white sm:text-3xl">Tu carrito está vacío</h2>
+        <p class="mt-2 text-base text-stone-500 dark:text-stone-400">
+          Encontrarás muchos productos interesantes en nuestra tienda.
+        </p>
+        <a
+          [routerLink]="['/products']"
+          routerLinkActive="routerLinkActive"
+          class="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#103320] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0b2415] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#B3977E]/40 dark:bg-[#B3977E] dark:text-[#103320] dark:hover:bg-[#c6b89b]">
+          Volver a la tienda
+        </a>
       </div>
     }
-
-  </section>
+  </div>
+</section>
