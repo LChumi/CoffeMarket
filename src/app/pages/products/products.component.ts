@@ -66,8 +66,8 @@ export default class ProductsComponent implements OnInit {
   });
 
   protected readonly categorias = [
-    {id: 5, nombre: 'Accesorios de filtrado', imagen: '/images/categories/accesorios-de-filtrado.webp'},
-    {id: 1, nombre: 'Jarras y cremeras', imagen: '/images/categories/jarras-y-cremeras.webp'},
+    {id: 5, nombre: 'Accesorios de filtrado', imagen: '/images/categories/Accesorios de filtrado.webp'},
+    {id: 1, nombre: 'Jarras y cremeras', imagen: '/images/categories/Jarras y cremeras.webp'},
   ] as const; // ← verifica que cada id corresponda a su nombre
 
 
