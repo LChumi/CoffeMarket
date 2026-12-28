@@ -92,32 +92,37 @@
           </p>
         </div>
 
-        <div class="grid gap-4 sm:gap-5 md:grid-cols-2">
-          @for (c of categorias; track c.id) {
-            <a [routerLink]="['/products', c.id]" (click)="scrollArriba()"
-               class="group flex flex-col overflow-hidden rounded-3xl bg-[#FAF8F5] dark:bg-[#0F0D0C]
-                  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8D5C4]
-                  focus-visible:ring-offset-2 focus-visible:ring-offset-[#2D1F14]">
-              <div class="aspect-[4/3] overflow-hidden">
-                <img [src]="c.imagen" alt="" loading="lazy" decoding="async"
-                     class="h-full w-full object-cover transition-transform duration-500
-                        group-hover:scale-105 motion-reduce:transition-none"/>
-              </div>
-              <div class="flex items-center justify-between gap-4 p-4 sm:p-6">
-                <div>
-                  <h3 class="text-lg sm:text-xl font-bold text-[#2D1F14] dark:text-[#F5EDE6]">{{ c.nombre }}</h3>
-                  <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{{ c.descripcion }}</p>
+        <!-- Categorías -->
+        <section class="mt-20 flex flex-col gap-8 border-t border-[#B3977E]/20 pt-12"
+                 aria-labelledby="categorias-titulo">
+          <h2 id="categorias-titulo"
+              class="text-2xl font-bold tracking-tight text-[#2D1F14] dark:text-[#F5EDE6]">
+            Compra por categoría
+          </h2>
+
+          <div class="grid gap-4 sm:grid-cols-2 max-w-4xl">
+            @for (c of categorias; track c.id) {
+              <a [routerLink]="['/products', c.id]" (click)="scrollArriba()"
+                 class="group flex items-center gap-4 rounded-2xl border border-[#B3977E]/25 p-3
+              bg-white dark:bg-[#1A1512] transition-colors hover:border-[#8B6E56]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B6E56]">
+
+                <img [src]="c.imagen" alt="" width="112" height="112" loading="lazy" decoding="async"
+                     class="h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-xl object-cover"/>
+
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-base font-semibold text-[#2D1F14] dark:text-[#F5EDE6]">{{ c.nombre }}</h3>
+                  <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">{{ c.descripcion }}</p>
                 </div>
-                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[#8B6E56]/40
-                         text-[#8B6E56] transition-colors group-hover:bg-[#8B6E56] group-hover:text-white">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/>
-              </svg>
-            </span>
-              </div>
-            </a>
-          }
-        </div>
+
+                <svg class="h-5 w-5 shrink-0 text-[#8B6E56] transition-transform group-hover:translate-x-1"
+                     fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/>
+                </svg>
+              </a>
+            }
+          </div>
+        </section>
       </section>
     </div>
 
