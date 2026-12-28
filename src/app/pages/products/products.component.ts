@@ -5,21 +5,16 @@ import {
   ChangeDetectionStrategy,
   signal,
   computed,
-  DestroyRef,
   input,
   linkedSignal
 } from '@angular/core';
-import {ActivatedRoute, Router, RouterLink} from "@angular/router";
+import {Router, RouterLink} from "@angular/router";
 import {environment} from "@environments/environment";
 import {MetaService} from "@services/seo/meta.service";
 import {FormsModule} from "@angular/forms";
-import {CarritoService} from "@services/carrito.service";
-import {ShoppingCartSidebarComponent} from "@components/shopping-cart-sidebar/shopping-cart-sidebar.component";
 import {SchemaService} from "@services/seo/schema.service";
 import {Producto} from "@models/producto";
 import {getUrlImage} from "@utils/image-util";
-import {CurrencyPipe} from "@angular/common";
-import {takeUntilDestroyed} from "@angular/core/rxjs-interop";
 import {ProductCardComponent} from "@components/product-card/product-card.component";
 
 @Component({
@@ -66,9 +61,23 @@ export default class ProductsComponent implements OnInit {
   });
 
   protected readonly categorias = [
-    {id: 5, nombre: 'Accesorios de filtrado', imagen: '/images/categories/Accesorios de filtrado.webp'},
-    {id: 1, nombre: 'Jarras y cremeras', imagen: '/images/categories/Jarras y cremeras.webp'},
-  ] as const; // ← verifica que cada id corresponda a su nombre
+    {
+      id: 5,
+      nombre: 'Accesorios de filtrado',
+      descripcion: 'Todo para un filtrado limpio en casa.',
+      imagen: '/images/categories/Accesorios de filtrado.webp',
+    },
+    {
+      id: 1,
+      nombre: 'Jarras y cremeras',
+      descripcion: 'Para servir el café y la leche.',
+      imagen: '/images/categories/Jarras y cremeras.webp',
+    },
+  ] as const;
+
+  protected scrollArriba() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 
 
   ngOnInit(): void {
@@ -115,10 +124,6 @@ export default class ProductsComponent implements OnInit {
 
   private irACategoria(id: number) {
     this.router.navigate(['/products', id]).then(() => this.scrollArriba());
-  }
-
-  private scrollArriba() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   protected readonly getUrlImage = getUrlImage;
